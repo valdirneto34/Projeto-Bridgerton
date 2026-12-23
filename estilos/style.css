@@ -29,6 +29,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background-color: var(--cor-fundo-pagina);
     font-family: var(--fonte-padrao);
@@ -58,9 +62,64 @@ header p {
     margin: auto;
 }
 
+nav#menu {
+    background-color: var(--cor-footer-fundo);
+    color: var(--cor-texto-claro);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 0px 5px;
+    position: sticky;
+    top: 0px;
+    z-index: 1;
+    box-shadow: 0px 4px 10px var(--cor-sombra);
+}
+
+nav#menu h2 {
+    font-family: var(--fonte-titulos);
+    font-size: 1.1em;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+nav#menu ul {
+    list-style: none;
+    display: flex;
+    flex-grow: 1;
+    max-width: 500px;
+}
+
+nav#menu li {
+    flex-grow: 1;
+    text-align: center;
+}
+
+nav#menu a {
+    display: block;
+    padding: 13px 5px;
+    color: var(--cor-texto-claro);
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+nav#menu a:hover,
+nav#menu a.atual {
+    background-color: var(--cor-header-1);
+}
+
+nav#menu .numero {
+    font-weight: bold;
+}
+
+nav#menu .pontuacao,
+nav#menu .titulo {
+    display: none;
+}
+
 main {
     max-width: 900px;
-    margin: -10px auto 40px auto;
+    margin: 20px auto 40px auto;
     padding: 30px;
     background-color: var(--cor-fundo-main);
     box-shadow: 0px 0px 20px var(--cor-sombra);
@@ -95,13 +154,14 @@ main img {
 }
 
 main a {
-    color: var(--cor-link-hover);
+    color: var(--cor-texto-destaque);
     text-decoration: none;
     font-weight: bold;
+    border-bottom: 2px solid var(--cor-link-hover);
 }
 
 main a:hover {
-    text-decoration: underline;
+    background-color: var(--cor-link-hover);
 }
 
 div.livro {
@@ -109,6 +169,7 @@ div.livro {
     border-radius: 8px;
     margin-bottom: 40px;
     overflow: hidden;
+    scroll-margin-top: 65px;
     transition: transform 0.3s ease;
 }
 
@@ -146,4 +207,72 @@ footer a {
 
 footer a:hover {
     color: var(--cor-link-hover);
+}
+
+@media screen and (min-width: 1024px) {
+    body {
+        display: grid;
+        grid-template-columns: 1fr 270px auto 1fr;
+        column-gap: 30px;
+    }
+
+    header,
+    footer {
+        grid-column: 1 / 5;
+    }
+
+    nav#menu {
+        grid-column: 2 / 3;
+        display: block;
+        height: fit-content;
+        margin: 30px 0px 40px 0px;
+        padding: 0px;
+        top: 20px;
+        overflow: hidden;
+        background-color: var(--cor-fundo-main);
+        border-radius: 10px;
+        box-shadow: 0px 0px 20px var(--cor-sombra);
+    }
+
+    nav#menu h2 {
+        padding: 12px 20px;
+        background-color: var(--cor-footer-fundo);
+        font-size: 1.5em;
+    }
+
+    nav#menu ul {
+        display: block;
+        padding: 10px;
+    }
+
+    nav#menu li {
+        text-align: left;
+    }
+
+    nav#menu a {
+        display: flex;
+        gap: 10px;
+        padding: 9px 10px;
+        border-radius: 4px;
+        color: var(--cor-texto-destaque);
+    }
+
+    nav#menu a:hover,
+    nav#menu a.atual {
+        background-color: var(--cor-borda-livro);
+    }
+
+    nav#menu .pontuacao,
+    nav#menu .titulo {
+        display: inline;
+    }
+
+    main {
+        grid-column: 3 / 4;
+        margin: 30px 0px 40px 0px;
+    }
+
+    div.livro {
+        scroll-margin-top: 20px;
+    }
 }
